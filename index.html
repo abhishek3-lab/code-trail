@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Trail: learn to code step by step</title>
+<meta name="claude:search" content="A beginner Python and C course with 70 levels per language and a coding-time chart; also C, HTML, CSS, Java and JavaScript courses. Learners sign in with a password, read short lessons, answer a quiz, type a line of code, and track their progress.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef4f1;--card:#fff;--ink:#14332b;--soft:#52706a;--go:#0b7a5c;--sun:#ffc738;--bad:#b3341f;--line:#c6d9d2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f1b;--card:#173029;--ink:#e6f3ee;--soft:#a3c0b7;--go:#3fc79c;--bad:#ff8f7a;--line:#2d4d44;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1f1b;--card:#173029;--ink:#e6f3ee;--soft:#a3c0b7;--go:#3fc79c;--bad:#ff8f7a;--line:#2d4d44;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:20px 16px 40px}
+h1,h2{line-height:1.2;margin:.3em 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+input{width:100%;font:inherit;padding:11px;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:8px;background:var(--go);color:var(--bg);cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sun)}
+pre{background:var(--bg);padding:12px;border-radius:8px;overflow-x:auto}
+.msg{color:var(--bad);min-height:1.5em}
+.soft{color:var(--soft)}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--go)}
+.stop{display:flex;gap:12px;align-items:center;border-left:4px solid var(--line);padding:8px 0 8px 14px}
+.stop.done{border-color:var(--go)}
+.stop div{flex:1}
+dialog{background:var(--card);color:var(--ink);border:3px solid var(--sun);border-radius:18px;text-align:center;max-width:320px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+:root:root:root{--bg:#0c1022;--card:#151b34;--ink:#eef0ff;--soft:#9aa3c7;--go:#5eead4;--sun:#fbbf6a;--bad:#ff8e9e;--line:#2b335a;color-scheme:dark}
+body{min-height:100vh;font-family:Manrope,system-ui,sans-serif;background:radial-gradient(ellipse at top,#232a58,var(--bg) 60%) var(--bg)}
+main{max-width:660px}
+h1,h2,pre,input,.quote{font-family:'JetBrains Mono',ui-monospace,monospace}
+h1{font-size:1.7rem;letter-spacing:-.02em;font-family:Manrope,system-ui,sans-serif}
+.box{padding:22px;border-radius:16px;box-shadow:0 18px 40px #0006}
+pre{border:1px solid var(--line);color:var(--go)}
+button{min-height:44px;border-radius:10px}
+button:hover:not(:disabled){filter:brightness(1.15)}
+.bar i{background:linear-gradient(90deg,var(--go),var(--sun))}
+.box:has(.stop){max-height:440px;overflow:auto}
+.stop{padding:12px 0 12px 16px}
+.quote{border-left:3px solid var(--sun);padding:4px 0 4px 14px;margin:18px 0;color:var(--sun);font-size:.95rem}
+body{background:radial-gradient(circle at 10% 0%,#4f46e555,transparent 45%),radial-gradient(circle at 95% 90%,#0d948855,transparent 45%),linear-gradient(#ffffff09 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/32px 32px,#070a16;background-attachment:fixed}
+body::before,body::after{position:fixed;z-index:-1;white-space:pre;font:14px/2 'JetBrains Mono',monospace;color:#5eead42b;pointer-events:none}
+body::before{content:'const learner = {\A   streak: true,\A   level: up()\A };\A\A while (curious) {\A   practise();\A }';left:3vw;top:14vh}
+body::after{content:'def grow(skill):\A     return skill + 1\A\A <h1>Hello</h1>\A\A int main(void) {\A     return 0;\A }';right:3vw;bottom:10vh}
+@media (max-width:1000px){body::before,body::after{opacity:.45}}
+.box{background:#121833e6;border-color:#5eead433;backdrop-filter:blur(8px);box-shadow:0 20px 50px #0008,inset 0 1px #ffffff12}
+button:not(.alt){background:linear-gradient(135deg,#5eead4,#818cf8);color:#08101f}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="pop"></dialog>
+<script>
+const L=[
+["Print messages","print() shows text on the screen. Put text inside quotes.",'print("Hello")',"What does print(\"Hi\") show?",["Hi","print","\"Hi\""],0,"Type code that prints Python",/^print\(\s*(["'])Python\1\s*\)$/],
+["Variables","A variable is a name that stores a value. Use = to give it one.",'age = 20\nprint(age)',"Which line stores 5 in x?",["5 = x","x = 5","x == 5"],1,"Store 10 in a variable named score",/^score\s*=\s*10$/],
+["Numbers and maths","Use + - * / to calculate. * means multiply.",'print(4 * 3)   # 12',"What is 2 + 3 * 2?",["10","8","7"],1,"Print 6 multiplied by 7 using *",/^print\(\s*(6\s*\*\s*7|7\s*\*\s*6)\s*\)$/],
+["Decisions","if runs code only when a condition is true. The indented lines belong to it.",'if age >= 18:\n    print("Adult")',"Which checks that two values are equal?",["=","==","=>"],1,"Write the if line that checks x is greater than 5",/^if\s*\(?\s*x\s*>\s*5\s*\)?\s*:$/],
+["Loops","A for loop repeats code. range(3) gives 0, 1, 2.",'for i in range(3):\n    print(i)',"How many times does range(4) repeat?",["3","4","5"],1,"Write the for line that repeats 5 times using i",/^for\s+i\s+in\s+range\(\s*5\s*\)\s*:$/],
+["Functions","A function is reusable code. Create it with def and call it by name.",'def greet():\n    print("Hi")\n\ngreet()',"Which keyword creates a function?",["func","def","make"],1,"Call a function named greet",/^greet\(\s*\)$/]];
+const C=[
+["Print messages","A C program starts at main(). printf() shows text and each statement ends with ;",'#include <stdio.h>\nint main(void) {\n    printf("Hello");\n    return 0;\n}',"What ends a C statement?",[".",";",":"],1,"Type the statement that prints C",/^printf\s*\(\s*"C(\\n)?"\s*\)\s*;$/],
+["Variables","C variables need a type. int holds whole numbers.",'int age = 20;\nprintf("%d", age);',"Which type holds whole numbers?",["int","float","char"],0,"Declare an int named score with value 10",/^int\s+score\s*=\s*10\s*;$/],
+["Numbers and maths","Use + - * / and %. Dividing two ints drops the decimal part.",'int x = 7 / 2;   // 3',"What is 9 / 4 with ints?",["2.25","2","3"],1,"Declare int area as 6 multiplied by 7",/^int\s+area\s*=\s*(6\s*\*\s*7|7\s*\*\s*6)\s*;$/],
+["Decisions","if runs the block in braces when the condition is true.",'if (age >= 18) {\n    printf("Adult");\n}',"Which checks that two values are equal?",["=","==","=>"],1,"Write the if line, ending with {, for x greater than 5",/^if\s*\(\s*x\s*>\s*5\s*\)\s*\{$/],
+["Loops","A for loop has a start, a condition and a step.",'for (int i = 0; i < 3; i++) {\n    printf("%d", i);\n}',"What does i++ do?",["Adds 1 to i","Doubles i","Resets i"],0,"Write the for line, ending with {, that repeats 5 times from int i = 0",/^for\s*\(\s*int\s+i\s*=\s*0\s*;\s*i\s*<\s*5\s*;\s*(i\+\+|\+\+i)\s*\)\s*\{$/],
+["Functions","A function has a return type, a name and a body. void returns nothing.",'void greet(void) {\n    printf("Hi");\n}',"Which type means nothing is returned?",["int","void","null"],1,"Call a function named greet",/^greet\s*\(\s*\)\s*;$/]];
+const L0=L;
+L.push(
+["Lists","A list keeps many values in order, inside square brackets. Positions start at 0.",'pets = ["cat", "dog"]\nprint(pets[0])',"What is [4, 5, 6][1]?",["4","5","6"],1,"Make a list named nums holding 1, 2, 3",/^nums\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*\]$/],
+["User input","input() waits for the user to type and gives back text.",'city = input()\nprint(city)',"What type does input() return?",["Text","Number","List"],0,"Store the user's input in a variable named name",/^name\s*=\s*input\(\s*\)$/],
+["While loops","A while loop repeats as long as its condition is true.",'n = 0\nwhile n < 3:\n    n = n + 1',"When does a while loop stop?",["After one run","When the condition is false","Never"],1,"Write the while line for x less than 10",/^while\s*\(?\s*x\s*<\s*10\s*\)?\s*:$/]);
+C.push(
+["Arrays","An array keeps many values of one type. Positions start at 0.",'int a[2] = {4, 5};\nprintf("%d", a[0]);',"What is the first position?",["0","1","-1"],0,"Declare int array nums of size 3 holding 1, 2, 3",/^int\s+nums\s*\[\s*3?\s*\]\s*=\s*\{\s*1\s*,\s*2\s*,\s*3\s*\}\s*;$/],
+["User input","scanf() reads what the user types. & gives the variable's address.",'int n;\nscanf("%d", &n);',"Which reads input?",["printf","scanf","return"],1,"Read a whole number into age",/^scanf\s*\(\s*"%d"\s*,\s*&\s*age\s*\)\s*;$/],
+["While loops","A while loop repeats as long as its condition is true.",'int n = 0;\nwhile (n < 3) {\n    n++;\n}',"When does a while loop stop?",["After one run","When the condition is false","Never"],1,"Write the while line, ending with {, for x less than 10",/^while\s*\(\s*x\s*<\s*10\s*\)\s*\{$/]);
+L.push(
+["Working with text","len() counts the characters in a piece of text.",'word = "code"\nprint(len(word))',"What is len(\"hello\")?",["4","5","6"],1,"Print the length of the variable name",/^print\(\s*len\(\s*name\s*\)\s*\)$/],
+["Dictionaries","A dictionary stores pairs of keys and values.",'price = {"tea": 10}\nprint(price["tea"])',"What do you use to look up a value?",["Its key","Its colour","Its size"],0,"Make a dictionary named ages where Sam is 20",/^ages\s*=\s*\{\s*(["'])Sam\1\s*:\s*20\s*\}$/],
+["Handling errors","try runs risky code and except handles a failure.",'try:\n    n = int("abc")\nexcept ValueError:\n    print("Not a number")',"Which block runs when an error happens?",["try","except","def"],1,"Write the line that catches a ValueError",/^except\s+ValueError\s*:$/]);
+C.push(
+["Strings","Text in C is an array of characters that ends with a hidden zero.",'char city[] = "Pune";\nprintf("%s", city);',"Which format prints a string?",["%d","%s","%f"],1,"Declare a char array named name holding Sam",/^char\s+name\s*\[\s*\d*\s*\]\s*=\s*"Sam"\s*;$/],
+["Structures","A struct groups related values under one type.",'struct Point {\n    int x;\n    int y;\n};',"Which keyword creates a structure?",["class","struct","group"],1,"Start a struct named Student, ending with {",/^struct\s+Student\s*\{$/],
+["Pointers","A pointer stores the memory address of another variable.",'int n = 5;\nint *q = &n;',"What does & give?",["The address","The value doubled","The type"],0,"Declare int pointer p holding the address of x",/^int\s*\*\s*p\s*=\s*&\s*x\s*;$/]);
+const M=String.raw`Comments~Notes Python ignores.~# my note
+Booleans~True or False values.~ready = True
+Floats~Numbers with decimals.~price = 9.5
+Integer division~Divide and drop decimals.~q = 7 // 2
+Remainder~What is left after dividing.~r = 7 % 2
+Powers~Raise a number.~s = 5 ** 2
+Add and assign~Increase a variable.~score += 1
+Joining text~Glue strings with +.~full = first + last
+f-strings~Put values inside text.~print(f"Hi {name}")
+Uppercase~Make capital letters.~print(name.upper())
+Lowercase~Make small letters.~print(name.lower())
+Strip~Remove outer spaces.~clean = name.strip()
+Replace~Swap text.~new = text.replace("a", "b")
+Split~Break text into a list.~words = text.split()
+Join~Combine a list into text.~line = " ".join(words)
+Slicing~Take part of a sequence.~part = word[0:3]
+Last item~Negative positions count from the end.~last = nums[-1]
+Convert to int~Turn text into a whole number.~n = int("5")
+Convert to text~Turn a value into text.~s = str(10)
+Not equal~Check for a difference.~print(a != b)
+And~Both must be true.~ok = a and b
+Or~One must be true.~ok = a or b
+Not~Flip a condition.~ok = not a
+Else~Runs when if fails.~else:
+Elif~Check another condition.~elif x == 0:
+Membership~Check if an item exists.~print("a" in word)
+Append~Add to a list.~nums.append(4)
+Insert~Add at a position.~nums.insert(0, 9)
+Remove~Delete by value.~nums.remove(9)
+Pop~Take the last item.~x = nums.pop()
+Sort~Order a list.~nums.sort()
+Reverse~Flip a list.~nums.reverse()
+Sum~Total a list.~total = sum(nums)
+Maximum~Largest value.~big = max(nums)
+Minimum~Smallest value.~small = min(nums)
+Tuples~Lists that cannot change.~point = (2, 3)
+Sets~Unique items only.~unique = set(nums)
+Dictionary get~Safe lookup.~age = ages.get("Sam")
+Dictionary keys~List the keys.~print(ages.keys())
+Dictionary items~Loop over pairs.~for k, v in ages.items():
+Break~Leave a loop.~break
+Continue~Skip to the next round.~continue
+Range steps~Count in jumps.~for i in range(0, 10, 2):
+Enumerate~Items with positions.~for i, p in enumerate(pets):
+Zip~Pair two lists.~pairs = zip(a, b)
+List comprehension~Build a list in one line.~sq = [n * n for n in nums]
+Parameters~Inputs to a function.~def add(a, b):
+Return~Send a result back.~return a + b
+Default values~Optional parameters.~def hi(name="friend"):
+Lambda~A tiny function.~double = lambda n: n * 2
+Import~Use a module.~import math
+Square root~From the math module.~r = math.sqrt(16)
+Random numbers~Pick from a range.~n = random.randint(1, 6)
+Open a file~Read or write files.~with open("a.txt") as f:
+Classes~A blueprint for objects.~class Dog:
+Constructor~Sets up a new object.~def __init__(self, name):
+Objects~Make one from a class.~pet = Dog("Rex")`.split("\n").map(x=>x.split("~"));
+const norm=s=>s.trim().replace(/'/g,'"').replace(/\s+/g," ").replace(/ ?([^\w ]) ?/g,"$1");
+M.forEach(([t,d,c],i)=>{const a=i%3,o=[M[(i+7)%M.length][0],M[(i+19)%M.length][0]];o.splice(a,0,t);L.push([t,d,c,"Which topic does this line show? <code>"+c+"</code>",o,a,"Type this line: <code>"+c+"</code>",{test:s=>norm(s)===norm(c)}])});
+setInterval(()=>{if(user&&$("back")&&!document.hidden){const k=new Date().toLocaleDateString("en-CA");user.time=user.time||{};user.time[k]=(user.time[k]||0)+5;save()}},5000);
+function build(key,src){
+ const rows=src.split("\n").map(x=>x.split("~"));
+ const out=rows.map(([t,d,c],i)=>{const a=i%3,o=[rows[(i+2)%rows.length][0],rows[(i+5)%rows.length][0]];o.splice(a,0,t);return[t,d,c,"Which topic does this line show? <code>"+esc(c)+"</code>",o,a,"Type this line: <code>"+esc(c)+"</code>",{test:s=>norm(s)===norm(c)}]});
+ out.key=key;return out;
+}
+C.key="c";
+const H=build("html",String.raw`Headings~The main title of a page.~<h1>Hello</h1>
+Paragraphs~A block of text.~<p>Welcome</p>
+Links~Go to another page.~<a href="about.html">About</a>
+Images~Show a picture with a description.~<img src="cat.png" alt="A cat">
+Lists~One item in a list.~<li>Tea</li>
+Buttons~Something to click.~<button>Save</button>
+Inputs~A box to type in.~<input type="text">
+Sections~Group related content.~<section>News</section>`);
+const S=build("css",String.raw`Text colour~Change the colour of text.~p { color: blue; }
+Background~Colour behind content.~body { background: black; }
+Font size~Make text bigger or smaller.~h1 { font-size: 32px; }
+Margin~Space outside a box.~div { margin: 10px; }
+Padding~Space inside a box.~div { padding: 8px; }
+Borders~A line around a box.~img { border: 1px solid red; }
+Classes~Style chosen elements.~.card { width: 200px; }
+Flexbox~Place items in a row.~nav { display: flex; }`);
+const J=build("java",String.raw`Print~Show text on the screen.~System.out.println("Hello");
+Integers~Whole numbers.~int age = 20;
+Strings~Text values.~String name = "Sam";
+Booleans~True or false.~boolean ready = true;
+Decisions~Run code when true.~if (age > 17) {
+Loops~Repeat code.~for (int i = 0; i < 5; i++) {
+Arrays~Many values of one type.~int[] nums = {1, 2, 3};
+Classes~A blueprint for objects.~public class Dog {`);
+const JS=build("js",String.raw`Console~Print a message.~console.log("Hello");
+Variables~A value that can change.~let score = 0;
+Constants~A value that stays fixed.~const max = 10;
+Decisions~Run code when true.~if (score > 5) {
+Loops~Repeat code.~for (let i = 0; i < 3; i++) {
+Arrays~A list of values.~const pets = ["cat", "dog"];
+Functions~Reusable code.~function greet() {
+Objects~Named values grouped together.~const user = { name: "Sam" };`);
+const all=()=>[["py","Python",L0],["c","C",C],["html","HTML",H],["css","CSS",S],["java","Java",J],["js","JavaScript",JS]];
+[L,C,H,S,J,JS].forEach(a=>{const n=a.length;while(a.length<70){const i=a.length-n,[t,d,ex,q,o,ans,task,re]=a[i%n];a.push([`Revision ${Math.floor(i/n)+1}: ${t}`,d,ex,q,o,ans,re instanceof RegExp?task:"From memory, type the example line you saw in step 1.",re])}});
+const byKey=k=>(all().find(x=>x[0]===k)||all()[0])[2];
+function langs(){
+ const rows=all().map(([k,n,a])=>[n,k==="py"?user.done:(user[k]||{}).done||0,a.length]);
+ return`<div class="box"><b>Progress by language</b>${rows.map(([n,d,t])=>`<p style="margin:10px 0 4px">${n}: ${t?d+" of "+t+" levels":"coming soon"}</p><div class="bar"><i style="width:${t?d/t*100:0}%"></i></div>`).join("")}</div>`;
+}
+function chart(){
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{n:d.toLocaleDateString("en",{weekday:"short"}),m:((user.time||{})[d.toLocaleDateString("en-CA")]||0)/60}});
+ const used=days.filter(d=>d.m),avg=used.length?used.reduce((s,d)=>s+d.m,0)/used.length:0,max=Math.max(1,...days.map(d=>d.m));
+ return`<div class="box"><b>Coding time, last 7 days</b><p class="soft">Average ${avg.toFixed(1)} minutes per active day</p><div style="display:flex;gap:8px;align-items:flex-end;text-align:center;font-size:.75rem">${days.map(d=>`<div style="flex:1">${d.m.toFixed(1)}<div style="height:${d.m/max*100}px;background:var(--go);border-radius:4px 4px 0 0"></div>${d.n}</div>`).join("")}</div></div>`;
+}
+const W=["Output lets you see what your program is doing.","Programs need to remember things such as scores and names.","Totals, prices and game points all need calculation.","Decisions let a program react differently to each case.","Loops save you from writing the same line again and again.","Functions split a big problem into small, reusable parts.","Real apps work with groups of items, like a shopping cart.","Input makes a program interactive.","Use it when you do not know how many repeats you need.","Names, messages and searches are all text.","Grouping related data keeps records organised.","This skill takes you closer to writing reliable programs."];
+let fresh=false;
+const age=v=>{const b=new Date(v),n=new Date();return n.getFullYear()-b.getFullYear()-(n<new Date(n.getFullYear(),b.getMonth(),b.getDate())?1:0)};
+function profile(){
+ app.innerHTML=`<h1>Create your profile</h1><div class="box"><label>First name<input id="fn"></label><label>Surname<input id="ln"></label><label>Date of birth<input id="dob" type="date"></label><label>Username (3 to 15 letters, numbers or _)<input id="un" autocapitalize="off"></label><button id="sv">Save profile</button><p class="msg" id="m" role="alert"></p></div>`;
+ $("sv").onclick=()=>{
+  const first=$("fn").value.trim(),last=$("ln").value.trim(),dob=$("dob").value,name=$("un").value.trim().toLowerCase(),a=age(dob),say=x=>$("m").textContent=x;
+  if(!first||!last)return say("Enter your first name and surname.");
+  if(!(a>=5&&a<=100))return say("Enter a valid date of birth (age 5 to 100).");
+  if(!/^[a-z0-9_]{3,15}$/.test(name))return say("That username does not fit the rule above.");
+  if(Object.values(load().users||{}).some(u=>u.id!==user.id&&u.profile&&u.profile.name===name))return say("That username is taken. Try another.");
+  user.profile={first,last,dob,name};fresh=true;save();home();
+ };
+}
+let K=L;
+const Q=["Every expert once typed their first Hello.","A bug is a clue, not a failure.","Small programs, written daily, build big skills.","Read the error. It is trying to help you.","First make it work, then make it clear.","Code is a conversation: say exactly what you mean.","One line today is better than none.","Stuck? Explain your code out loud.","Good names save future headaches.","Test early, smile later.","Simple code is a gift to your future self.","Curiosity compiles into skill.","Break the problem before it breaks you.","Practice turns syntax into instinct."];
+const quote=()=>{const d=new Date();return`<p class="quote">// ${Q[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%Q.length]}</p>`};
+const P=()=>K===L0?user:(user[K.key]=user[K.key]||{done:0,at:0});
+const app=document.getElementById("app"),pop=document.getElementById("pop");
+let mem={},user=null;
+const load=()=>{try{return JSON.parse(localStorage.getItem("trail"))||mem}catch(e){return mem}};
+const save=()=>{const d=load();if(user)d.users={...d.users,[user.id]:user};d.last=user&&user.id;mem=d;try{localStorage.setItem("trail",JSON.stringify(d))}catch(e){}};
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function check(v){
+ if(v.includes("@")){
+  if(!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v))return"That email is not valid. Use a format like name@example.com.";
+  const fix={"gmial.com":"gmail.com","gmai.com":"gmail.com","gmail.co":"gmail.com","yaho.com":"yahoo.com","hotmial.com":"hotmail.com"}[v.split("@")[1].toLowerCase()];
+  return fix?"Check the spelling. Did you mean "+v.split("@")[0]+"@"+fix+"?":"";
+ }
+ return/^(\+91)?[6-9]\d{9}$|^\+(?!91)\d{8,15}$/.test(v.replace(/[\s-]/g,""))?"":"Enter a 10-digit mobile number, a number with country code, or an email.";
+}
+const weak=p=>p.length<8||!/[A-Z]/.test(p)||!/[^A-Za-z0-9\s]/.test(p);
+async function hash(p,salt){
+ const e=new TextEncoder(),k=await crypto.subtle.importKey("raw",e.encode(p),"PBKDF2",false,["deriveBits"]);
+ const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:e.encode(salt),iterations:100000},k,256);
+ return Array.from(new Uint8Array(b)).join(".");
+}
+let resets=5;
+function forgot(){
+ app.innerHTML=`<h1>Code Trail</h1><div class="box"><h2>Reset password</h2><label for="who">Email or phone number</label><input id="who"><label for="un">Username</label><input id="un" autocapitalize="off"><label for="dob">Date of birth</label><input id="dob" type="date"><label for="pw">New password</label><input id="pw" type="password" autocomplete="new-password"><label for="pw2">Confirm new password</label><input id="pw2" type="password" autocomplete="new-password"><p class="soft">At least 8 characters, with 1 capital letter and 1 special character.</p><button id="rs">Reset password</button><button class="alt" id="bk">Back to sign in</button><p class="msg" id="m" role="alert"></p></div>`;
+ $("bk").onclick=()=>login();
+ $("rs").onclick=async()=>{
+  let v=$("who").value.trim();const pw=$("pw").value,say=x=>$("m").textContent=x,err=check(v);
+  if(err)return say(err);
+  if(resets<1)return say("Too many wrong attempts. Try again later.");
+  v=v.includes("@")?v.toLowerCase():v.replace(/[\s-]/g,"").replace(/^(\d{10})$/,"+91$1");
+  const a=(load().users||{})[v],p=a&&a.profile;
+  if(!p||p.name!==$("un").value.trim().toLowerCase()||p.dob!==$("dob").value){resets--;return say("Those details do not match an account on this device.")}
+  if(weak(pw))return say("Password needs 8 or more characters, 1 capital letter and 1 special character.");
+  if(pw!==$("pw2").value)return say("The two passwords do not match.");
+  const salt=String(crypto.getRandomValues(new Uint32Array(2)));
+  a.pw={salt,hash:await hash(pw,salt)};user=a;save();user=null;save();
+  login();$("m").textContent="Password changed. Sign in with your new password.";
+ };
+}
+function login(make=false){
+ app.innerHTML=`<h1>Code Trail</h1>${quote()}<div class="box"><h2>${make?"Sign up":"Sign in"}</h2><label for="who">Email or phone number</label><input id="who" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="${make?"new":"current"}-password">${make?`<label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password"><p class="soft">At least 8 characters, with 1 capital letter and 1 special character.</p>`:""}<button id="go">${make?"Create account":"Sign in"}</button><p class="soft">${make?"Already have an account?":"New here?"}</p><button class="alt" id="swap">${make?"Go to sign in":"Go to sign up"}</button>${make?"":'<button class="alt" id="fp">Forgot password?</button>'}<p class="msg" id="m" role="alert"></p></div>`;
+ const enter=async()=>{
+  let v=$("who").value.trim();const pw=$("pw").value,say=x=>$("m").textContent=x,err=check(v);
+  if(err)return say(err);
+  v=v.includes("@")?v.toLowerCase():v.replace(/[\s-]/g,"").replace(/^(\d{10})$/,"+91$1");
+  const old=(load().users||{})[v];
+  if(make){
+   if(old&&old.pw)return say("This account already exists. Go to sign in.");
+   if(weak(pw))return say("Password needs 8 or more characters, 1 capital letter and 1 special character.");
+   if(pw!==$("pw2").value)return say("The two passwords do not match.");
+   const salt=String(crypto.getRandomValues(new Uint32Array(2)));
+   user=old||{id:v,done:0,at:0,tries:0,days:[]};user.pw={salt,hash:await hash(pw,salt)};
+  }else{
+   if(!old||!old.pw)return say("No password is set for this account. Go to sign up.");
+   if(await hash(pw,old.pw.salt)!==old.pw.hash)return say("Wrong password.");
+   user=old;
+  }
+  const t=new Date().toDateString();if(!user.days.includes(t))user.days.push(t);
+  K=byKey(user.lang);fresh=make&&!user.profile;save();home();
+ };
+ $("go").onclick=enter;
+ if(!make)$("fp").onclick=forgot;
+ $("swap").onclick=()=>login(!make);
+}
+function home(){
+ if(!user.profile)return profile();
+ const u=user.profile;
+ const L=K,n=P().done,p=Math.round(n/L.length*100);
+ app.innerHTML=`<h1>${fresh?"Welcome":"Welcome back"}, ${esc(u.name)}</h1>${quote()}<div class="box"><b>${p}% complete</b><div class="bar"><i style="width:${p}%"></i></div><p>Levels passed: ${n} of ${L.length}<br>Answers checked: ${user.tries}<br>Days practised: ${user.days.length}</p>${n<L.length?`<button id="go">Continue level ${n+1}</button>`:"<b>Course complete. Well done!</b>"}</div><div class="box">${L.map((l,i)=>`<div class="stop ${i<n?"done":""}"><div><b>${i+1}. ${l[0]}</b><br><span class="soft">${i<n?"Passed":i==n?"In progress":"Locked"}</span></div><button class="alt" data-i="${i}" ${i>n?"disabled":""}>${i<n?"Review":"Open"}</button></div>`).join("")}</div><button class="alt" id="out">Log out</button>`;
+ app.querySelector("h1").insertAdjacentHTML("afterend",`<div>${all().map(([k,n,a])=>`<button class="${K===a?"":"alt"}" data-l="${k}">${n}</button>`).join("")}</div>`);
+ app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{K=byKey(b.dataset.l);user.lang=b.dataset.l;save();home()});
+ app.querySelector(".box").insertAdjacentHTML("afterend",langs()+chart());
+ if($("go"))$("go").onclick=()=>lesson(n);
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>lesson(+b.dataset.i));
+ $("out").onclick=()=>{user=null;save();login()};
+}
+function lesson(i){
+ const L=K,g=P(),[t,text,ex,q,opts,ans,task,re]=L[i];
+ const r=(g.r=g.r||{})[i]=g.r[i]||{at:0,draft:""};
+ const s=r.at;save();
+ let h=`<button class="alt" id="back">Roadmap</button><h2>Level ${i+1}: ${t}</h2><p class="soft">Step ${s+1} of 3</p><div class="box">`;
+ if(s==0)h+=`<p>${text}</p><p class="soft">Why it matters: ${K===L0||K===C?W[i]||"Practising small steps builds fluency.":"You will use this often in real projects."}</p><pre>${esc(ex)}</pre><button id="next">Take the quiz</button>`;
+ if(s==1)h+=`<p><b>${q}</b></p>${opts.map((o,k)=>`<button class="alt" data-k="${k}">${esc(o)}</button>`).join("")}`;
+ if(s==2)h+=`<p><b>${task}</b></p><input id="ans" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code"><button id="run">Check code</button>`;
+ app.innerHTML=h+`<p class="msg" id="m" role="alert"></p></div><div class="box"><b>Course progress: ${g.done} of ${L.length} levels passed</b><div class="bar"><i style="width:${g.done/L.length*100}%"></i></div></div>${chart()}`;
+ window.scrollTo(0,0);
+ $("back").onclick=home;
+ const step=()=>{r.at++;save();lesson(i)};
+ if(s==0)$("next").onclick=step;
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{user.tries++;if(+b.dataset.k==ans)step();else{save();$("m").textContent="Not quite. Try another answer."}});
+ if(s==2){
+  $("ans").value=r.draft||"";
+  $("ans").oninput=e=>{r.draft=e.target.value;save()};
+  $("run").onclick=()=>{
+   user.tries++;
+   if(!re.test($("ans").value.trim())){save();return $("m").textContent="Not yet. Check spelling, brackets and lowercase letters. The lesson example can help."}
+   g.done=Math.max(g.done,i+1);delete g.r[i];save();
+   pop.innerHTML=`<h2>Level ${i+1} passed</h2><p>${i+1==L.length?"You finished the whole trail. Brilliant work!":"Great job! You learned "+t.toLowerCase()+"."}</p><button id="cont">Continue</button>`;
+   pop.showModal();
+   $("cont").onclick=()=>{pop.close();home()};
+  };
+ }
+}
+pop.addEventListener("cancel",e=>e.preventDefault());
+const d=load();user=(d.users||{})[d.last]||null;
+if(user&&!user.pw)user=null;
+if(user)K=byKey(user.lang);
+user?home():login();
+</script>
+</body>
+</html>
